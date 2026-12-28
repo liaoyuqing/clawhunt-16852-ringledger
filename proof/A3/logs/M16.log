@@ -1,0 +1,65 @@
+mutant=M16 area=netting file=netting.py
+desc=frozen entries included in netting
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_frozen_entry_excluded (test_ringledger.TestSuite05Netting.test_frozen_entry_excluded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-exkbht4o\tests\test_ringledger.py", line 249, in test_frozen_entry_excluded
+    self.assertEqual(out["bilateral"], [])
+AssertionError: Lists differ: [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 50}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 50}
+
+- [{'amount_cents': 50, 'creditor': 'OP-B', 'debtor': 'OP-A'}]
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)
+
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_frozen_entry_excluded_from_netting (test_ringledger.TestSuite07Dispute.test_frozen_entry_excluded_from_netting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-exkbht4o\tests\test_ringledger.py", line 358, in test_frozen_entry_excluded_from_netting
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-B", "creditor": "OP-C", "amount_cents": 50}])
+AssertionError: Lists differ: [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 1[59 chars] 50}] != [{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}]
+
+First differing element 0:
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 100}
+{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}
+
+First list contains 1 additional elements.
+First extra element 1:
+{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}
+
+- [{'amount_cents': 100, 'creditor': 'OP-B', 'debtor': 'OP-A'},
+-  {'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+? ^
+
++ [{'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+? ^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=8
+
+--- stderr ---

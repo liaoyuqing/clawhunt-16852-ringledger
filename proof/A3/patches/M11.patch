@@ -1,0 +1,11 @@
+--- a/ringledger/rating.py
++++ b/ringledger/rating.py
+@@ -57,7 +57,7 @@
+         overlap = max(0, min(end, upper) - max(start, lower))
+         if overlap > 0:
+             rate = t["rate_milli"] if mode == "peak" else t["offpeak_rate_milli"]
+-            total += ceil_div(overlap * rate, 1000)
++            total += (overlap * rate) // 1000
+         if limit is None or end <= limit:
+             break
+         lower = limit

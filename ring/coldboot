@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Build the pinned environment image offline and cold-boot it three times.
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+IMAGE="${RING_IMAGE:-ringledger-coldboot:local}"
+PY="${RING_PYTHON:-python3}"
+HOST_ROOT="$ROOT"
+if command -v cygpath >/dev/null 2>&1; then HOST_ROOT="$(cygpath -w "$ROOT")"; fi
+docker build --network none -q -f "$HOST_ROOT/harbor/ringledger/environment/Dockerfile" -t "$IMAGE" "$HOST_ROOT" >/dev/null
+IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
+mkdir -p "$ROOT/proof/A1"
+OUT="$ROOT/proof/A1/env.json"
+BOOTS=()
+OKS=0
+for i in 1 2 3; do
+  LINE="$(docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --tmpfs /tmp:rw,noexec,nosuid,size=32m "$IMAGE" python3 /opt/ringledger/tools/coldboot_inner.py)"
+  echo "boot$i: $LINE"
+  BOOTS+=("$LINE")
+  if [[ "$LINE" == COLD_OK* ]]; then OKS=$((OKS+1)); fi
+done
+"$PY" - "$HOST_ROOT/proof/A1/env.json" "$IMAGE_ID" "${BOOTS[@]}" <<'PYEOF'
+import datetime, json, re, sys
+out, image_id = sys.argv[1], sys.argv[2]
+boots = sys.argv[3:]
+digests = []
+oks = 0
+for line in boots:
+    m = re.search(r"digest=([0-9a-f]+)", line)
+    if m and line.startswith("COLD_OK"):
+        digests.append(m.group(1)); oks += 1
+env = {
+    "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "image": "ringledger-coldboot:local",
+    "image_id": image_id,
+    "base_image": "python:3.11-slim",
+    "base_digest": "sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "boots": len(boots),
+    "cold_ok": oks,
+    "digests": digests,
+    "digest_consistent": len(digests) == 3 and len(set(digests)) == 1,
+    "run_flags": ["--network none", "--read-only", "--user 10001:10001", "--cap-drop ALL", "--security-opt no-new-privileges"],
+    "egress": "off" if oks == 3 else "unknown",
+}
+with open(out, "w", encoding="utf-8") as f:
+    json.dump(env, f, indent=2, sort_keys=True)
+print("digests_unique=%d" % len(set(digests)))
+PYEOF
+UNIQ="$("$PY" -c "import json,sys; e=json.load(open(sys.argv[1])); print(int(e['cold_ok']==3 and e['digest_consistent']))" "$HOST_ROOT/proof/A1/env.json")"
+if [[ "$UNIQ" == "1" ]]; then
+  echo "RING_READY boots=3 egress=off digest=ok"
+  exit 0
+fi
+echo "RING_FAIL coldboot incomplete"
+exit 1

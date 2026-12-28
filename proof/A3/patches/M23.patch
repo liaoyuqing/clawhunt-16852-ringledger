@@ -1,0 +1,11 @@
+--- a/ringledger/dispute.py
++++ b/ringledger/dispute.py
+@@ -58,7 +58,7 @@
+         if "new_amount_cents" in d:
+             rec["new_amount_cents"] = int(d["new_amount_cents"])
+         recorded.append(rec)
+-    prev = case["history"][-1]["hash"]
++    prev = GENESIS
+     step = {"step": len(case["history"]), "event": "adjudicate", "case_id": case_id,
+             "adjudicator": adjudicator, "decisions": recorded, "prev": prev, "at": at}
+     step["hash"] = h(step)

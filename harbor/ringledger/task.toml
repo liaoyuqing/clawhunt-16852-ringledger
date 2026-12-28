@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+version = "1.0"
+
+[metadata]
+name = "ringledger-migration-upgrade"
+author_name = "AlpineForge"
+difficulty = "expert"
+category = "backend"
+tags = ["blockchain", "settlement", "migration", "tendermint", "cometbft", "cosmos-sdk", "store-schema"]
+synthetic_data_seed = 16852
+
+[task]
+name = "ringledger-migration-upgrade"
+description = "Migrate a fictional telecom settlement chain from Tendermint 0.34 / Cosmos SDK 0.45 to CometBFT 0.38 / Cosmos SDK 0.50 with per-block validator/state-root verification, store key schema upgrade, dual-write reconciliation and settlement clearing/netting/recon/dispute/proof logic."
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+build_context = "repository_root"
+dockerfile = "harbor/ringledger/environment/Dockerfile"
+cpus = 4
+memory_mb = 8192
+storage_mb = 4096
+network = "none"
+user = "10001:10001"

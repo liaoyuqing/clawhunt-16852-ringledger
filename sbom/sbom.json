@@ -1,0 +1,27 @@
+{
+  "bomFormat": "RingLedger-SBOM",
+  "specVersion": "1.0",
+  "generated_by": "ring/licenseaudit",
+  "authored": [
+    {
+      "name": "ringledger-original-work",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": "this repository",
+      "hash": "per-file SHA-256 in proof/A6/rights.json",
+      "usage": "task, reference solution, judge tests, tools, synthetic data, plan and audit"
+    }
+  ],
+  "thirdParty": [
+    {
+      "name": "python:3.11-slim",
+      "version": "3.11-slim (Python 3.11)",
+      "license": "PSF-2.0 (Python) with Debian bookworm DFSG licenses per package",
+      "source": "docker.io/library/python (base image only)",
+      "hash": "sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "usage": "unmodified runtime base image, separate container layer; no code copied into repository"
+    }
+  ],
+  "thirdPartyVendored": [],
+  "thirdPartyCodeReferenced": []
+}

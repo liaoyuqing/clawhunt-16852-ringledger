@@ -1,0 +1,11 @@
+--- a/ringledger/cdr.py
++++ b/ringledger/cdr.py
+@@ -30,7 +30,7 @@
+     if not m:
+         raise RingError("BAD_TZ", tz_text)
+     sign = 1 if m.group(1) == "+" else -1
+-    minutes = sign * (int(m.group(2)) * 60 + int(m.group(3)))
++    minutes = int(m.group(2)) * 60 + int(m.group(3))
+     return timezone(timedelta(minutes=minutes))
+ 
+ 

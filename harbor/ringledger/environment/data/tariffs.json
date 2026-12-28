@@ -1,0 +1,171 @@
+{
+  "_synthetic": true,
+  "seed": 16852,
+  "versions": [
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "voice-onnet",
+      "network_class": "onnet",
+      "peak_windows": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "service": "voice",
+      "tiers": [
+        {
+          "limit": 60,
+          "offpeak_rate_milli": 1500,
+          "rate_milli": 3000
+        },
+        {
+          "limit": null,
+          "offpeak_rate_milli": 1000,
+          "rate_milli": 2000
+        }
+      ],
+      "tz_offset_min": 480
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "voice-offnet",
+      "network_class": "offnet",
+      "peak_windows": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "service": "voice",
+      "tiers": [
+        {
+          "limit": 60,
+          "offpeak_rate_milli": 2500,
+          "rate_milli": 5000
+        },
+        {
+          "limit": null,
+          "offpeak_rate_milli": 2000,
+          "rate_milli": 4000
+        }
+      ],
+      "tz_offset_min": 480
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "voice-intl",
+      "network_class": "intl",
+      "peak_windows": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "service": "voice",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 3000,
+          "rate_milli": 6000
+        }
+      ],
+      "tz_offset_min": 480
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "sms-onnet",
+      "network_class": "onnet",
+      "peak_windows": [],
+      "service": "sms",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 5000,
+          "rate_milli": 5000
+        }
+      ],
+      "tz_offset_min": 0
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "sms-offnet",
+      "network_class": "offnet",
+      "peak_windows": [],
+      "service": "sms",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 8000,
+          "rate_milli": 8000
+        }
+      ],
+      "tz_offset_min": 0
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "sms-intl",
+      "network_class": "intl",
+      "peak_windows": [],
+      "service": "sms",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 12000,
+          "rate_milli": 12000
+        }
+      ],
+      "tz_offset_min": 0
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "data-onnet",
+      "network_class": "onnet",
+      "peak_windows": [],
+      "service": "data",
+      "tiers": [
+        {
+          "limit": 1024,
+          "offpeak_rate_milli": 1000,
+          "rate_milli": 1000
+        },
+        {
+          "limit": null,
+          "offpeak_rate_milli": 500,
+          "rate_milli": 500
+        }
+      ],
+      "tz_offset_min": 0
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "data-offnet",
+      "network_class": "offnet",
+      "peak_windows": [],
+      "service": "data",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 2000,
+          "rate_milli": 2000
+        }
+      ],
+      "tz_offset_min": 0
+    },
+    {
+      "effective_from": "2026-01-01T00:00:00Z",
+      "id": "data-intl",
+      "network_class": "intl",
+      "peak_windows": [],
+      "service": "data",
+      "tiers": [
+        {
+          "limit": null,
+          "offpeak_rate_milli": 5000,
+          "rate_milli": 5000
+        }
+      ],
+      "tz_offset_min": 0
+    }
+  ]
+}

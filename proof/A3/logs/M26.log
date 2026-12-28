@@ -1,0 +1,35 @@
+mutant=M26 area=batch file=batch.py
+desc=idempotent resubmit reported as freshly applied
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_idempotent_resubmit (test_ringledger.TestSuite09Batch.test_idempotent_resubmit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-591l_mal\tests\test_ringledger.py", line 481, in test_idempotent_resubmit
+    self.assertEqual(res, {"status": "duplicate_ignored", "height": 1})
+AssertionError: {'status': 'applied', 'height': 1} != {'status': 'duplicate_ignored', 'height': 1}
+- {'height': 1, 'status': 'applied'}
+?                          ^^
+
++ {'height': 1, 'status': 'duplicate_ignored'}
+?                          ^^   ++++++++++
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=1)
+
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

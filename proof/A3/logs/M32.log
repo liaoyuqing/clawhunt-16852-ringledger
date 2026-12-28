@@ -1,0 +1,29 @@
+mutant=M32 area=migration file=migration.py
+desc=store value schema not upgraded to 2
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_store_key_schema_upgrade (test_ringledger.TestSuite10Migration.test_store_key_schema_upgrade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-aoygrpuk\tests\test_ringledger.py", line 600, in test_store_key_schema_upgrade
+    self.assertTrue(all(v["schema"] == 2 for v in new_store.values()))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+FAILED (failures=1)
+
+RESULT suites=10 passed=9
+
+--- stderr ---

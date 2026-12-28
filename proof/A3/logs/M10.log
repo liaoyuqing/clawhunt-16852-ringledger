@@ -1,0 +1,31 @@
+mutant=M10 area=rating file=rating.py
+desc=same-day price change accepted
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_price_change_effective_too_soon (test_ringledger.TestSuite03Rating.test_price_change_effective_too_soon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-ulfcrm9b\tests\test_ringledger.py", line 148, in test_price_change_effective_too_soon
+    self.code("EFFECTIVE_TOO_SOON", rating.set_tariff_price, self.table, "voice-onnet", 4000, 2000, "2026-01-10T12:00:00Z", "2026-01-10T10:00:00Z")
+  File "E:\Temp\ringjudge-ulfcrm9b\tests\test_ringledger.py", line 14, in code
+    with self.assertRaises(RingError) as ctx:
+AssertionError: RingError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (failures=1)
+
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

@@ -1,0 +1,11 @@
+--- a/ringledger/recon.py
++++ b/ringledger/recon.py
+@@ -24,7 +24,7 @@
+         if rated is None or int(rated) != expected:
+             status = "rating_mismatch"
+             detail = {"rated": rated, "expected_cents": expected}
+-        elif len(settlements) > 1:
++        elif len(settlements) > 99:
+             status = "duplicate"
+         elif len(settlements) == 0 and ledger_cents != expected:
+             status = "missing_ledger"

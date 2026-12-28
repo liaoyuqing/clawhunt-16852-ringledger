@@ -1,0 +1,9 @@
+{
+  "caught": 34,
+  "escaped": 0,
+  "generated_at": "2026-12-28T09:45:50Z",
+  "hang": 0,
+  "invalid": 0,
+  "mutants_total": 34,
+  "valid": 34
+}

@@ -1,0 +1,35 @@
+id	area	file	status	description	result
+M01	permits	permits.py	caught	inactive operator still authorized	RESULT suites=10 passed=9
+M02	permits	permits.py	caught	cross-alliance access allowed	RESULT suites=10 passed=9
+M03	permits	permits.py	caught	role check skipped	RESULT suites=10 passed=9
+M04	permits	permits.py	caught	certificate signature not verified	RESULT suites=10 passed=9
+M05	cdr	cdr.py	caught	dedupe key ignores quantity	RESULT suites=10 passed=9
+M06	cdr	cdr.py	caught	negative timezone offset sign dropped	RESULT suites=10 passed=9
+M07	cdr	cdr.py	caught	duplicate CDR accepted	RESULT suites=10 passed=9
+M08	rating	rating.py	caught	peak window ignored	RESULT suites=10 passed=8
+M09	rating	rating.py	caught	earliest tariff version wins instead of latest	RESULT suites=10 passed=9
+M10	rating	rating.py	caught	same-day price change accepted	RESULT suites=10 passed=9
+M11	rating	rating.py	caught	fractional cents truncated instead of ceiling	RESULT suites=10 passed=9
+M12	clearing	clearing.py	caught	FX conversion floors instead of half-up	RESULT suites=10 passed=9
+M13	clearing	clearing.py	caught	return share floors instead of half-up	RESULT suites=10 passed=9
+M14	clearing	clearing.py	caught	roaming booked to end-month instead of start-month	RESULT suites=10 passed=9
+M15	netting	netting.py	caught	bilateral net direction inverted	RESULT suites=10 passed=8
+M16	netting	netting.py	caught	frozen entries included in netting	RESULT suites=10 passed=8
+M17	netting	netting.py	caught	single-sided payable residual marked receivable	RESULT suites=10 passed=9
+M18	recon	recon.py	caught	difference equal to threshold flagged instead of adjusted	RESULT suites=10 passed=9
+M19	recon	recon.py	caught	missing ledger entry never auto-adjusted	RESULT suites=10 passed=9
+M20	recon	recon.py	caught	duplicate ledger entries not detected	RESULT suites=10 passed=9
+M21	dispute	dispute.py	caught	disputed entry not frozen	RESULT suites=10 passed=9
+M22	dispute	dispute.py	caught	overturn decision misrouted	RESULT suites=10 passed=9
+M23	dispute	dispute.py	caught	case history chain not linked	RESULT suites=10 passed=9
+M24	proof	proof.py	caught	merkle proof sibling sides swapped	RESULT suites=10 passed=9
+M25	proof	proof.py	caught	merkle root comparison always true	RESULT suites=10 passed=9
+M26	batch	batch.py	caught	idempotent resubmit reported as freshly applied	RESULT suites=10 passed=9
+M27	batch	batch.py	caught	replayed sequence accepted	RESULT suites=10 passed=9
+M28	batch	batch.py	caught	confirmed block rollback allowed	RESULT suites=10 passed=9
+M29	migration	migration.py	caught	validator set hash depends on list order	RESULT suites=10 passed=9
+M30	migration	migration.py	caught	quorum weakened from 2/3 to 1/3	RESULT suites=10 passed=9
+M31	migration	migration.py	caught	per-block state root not verified	RESULT suites=10 passed=9
+M32	migration	migration.py	caught	store value schema not upgraded to 2	RESULT suites=10 passed=9
+M33	migration	migration.py	caught	dual-write amount mismatch ignored	RESULT suites=10 passed=9
+M34	migration	migration.py	caught	legacy chain accepts writes	RESULT suites=10 passed=9

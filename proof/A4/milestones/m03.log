@@ -1,0 +1,6 @@
+milestone=m03 name=cdr_normalize
+command=bash harbor/ringjudge --suite s02_cdr
+check=suite:s02_cdr exit=0
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m03=PASS

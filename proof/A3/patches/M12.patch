@@ -1,0 +1,11 @@
+--- a/ringledger/clearing.py
++++ b/ringledger/clearing.py
+@@ -19,7 +19,7 @@
+     visited_cents = int(rated["cents"])
+     fx_milli = int(ag["fx_milli"])
+     return_bps = int(ag["return_bps"])
+-    home_cents = round_half_up(visited_cents * fx_milli, 1000)
++    home_cents = (visited_cents * fx_milli) // 1000
+     home_share = round_half_up(home_cents * return_bps, 10000)
+     visited_share = home_cents - home_share
+     entry = book.post(period, {

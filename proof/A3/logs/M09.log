@@ -1,0 +1,40 @@
+mutant=M09 area=rating file=rating.py
+desc=earliest tariff version wins instead of latest
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_midnight_split_and_next_day_price (test_ringledger.TestSuite03Rating.test_midnight_split_and_next_day_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-pjgle2s1\tests\test_ringledger.py", line 142, in test_midnight_split_and_next_day_price
+    self.assertEqual([s["cents"] for s in res["segments"]], [8, 10])
+AssertionError: Lists differ: [8, 15] != [8, 10]
+
+First differing element 1:
+15
+10
+
+- [8, 15]
+?      ^
+
++ [8, 10]
+?      ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=1)
+
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

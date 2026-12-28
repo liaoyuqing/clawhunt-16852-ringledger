@@ -1,0 +1,11 @@
+--- a/ringledger/proof.py
++++ b/ringledger/proof.py
+@@ -57,7 +57,7 @@
+ def verify_merkle(root, leaf, proof):
+     cur = _leaf_hash(leaf)
+     for sib in proof["siblings"]:
+-        if sib["side"] == "left":
++        if sib["side"] == "right":
+             cur = _node_hash(sib["hash"], cur)
+         elif sib["side"] == "right":
+             cur = _node_hash(cur, sib["hash"])

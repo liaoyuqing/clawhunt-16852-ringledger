@@ -1,0 +1,29 @@
+mutant=M19 area=recon file=recon.py
+desc=missing ledger entry never auto-adjusted
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_missing_ledger_creates_adjustment_with_trail (test_ringledger.TestSuite06Recon.test_missing_ledger_creates_adjustment_with_trail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-4ekehblo\tests\test_ringledger.py", line 284, in test_missing_ledger_creates_adjustment_with_trail
+    self.assertEqual(len(out["adjustments"]), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1)
+
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

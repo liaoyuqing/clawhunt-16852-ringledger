@@ -1,0 +1,11 @@
+--- a/ringledger/rating.py
++++ b/ringledger/rating.py
+@@ -17,7 +17,7 @@
+     now_dt = parse_utc(now)
+     eff = parse_utc(effective_from)
+     next_midnight = (now_dt + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+-    if eff < next_midnight:
++    if eff < now_dt:
+         raise RingError("EFFECTIVE_TOO_SOON", "price changes take effect next UTC day at the earliest")
+     base = None
+     for v in table["versions"]:

@@ -1,0 +1,229 @@
+{
+  "_synthetic": true,
+  "chain_id": "ringledger-1",
+  "legacy_blocks": [
+    {
+      "header": {
+        "app_hash": "b4e6efddcbb5c98afc3f3a608cb34e337d5957a00517b1ef61b426a85f47e67d",
+        "chain_id": "ringledger-1",
+        "data_hash": "cda264c13e621de0c97dd621d9f4c25fb712479ca5855975a1f6eb5a74fce255",
+        "height": 1,
+        "last_block_id": {
+          "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "parts_total": 1
+        },
+        "next_validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e",
+        "time": "2026-01-10T00:00:00Z",
+        "validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e"
+      },
+      "next_validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "txs": [
+        {
+          "key": "settlement:OP-A:OP-B",
+          "type": "set",
+          "value": {
+            "cents": 120
+          }
+        },
+        {
+          "key": "settlement:OP-B:OP-C",
+          "type": "set",
+          "value": {
+            "cents": 80
+          }
+        }
+      ],
+      "validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "votes": [
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-A"
+        },
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-B"
+        }
+      ]
+    },
+    {
+      "header": {
+        "app_hash": "29f52492d65e29036a9bda84e0bfdff2e7e90f0c4e7467aeb2a5bf2b656836a1",
+        "chain_id": "ringledger-1",
+        "data_hash": "dfd62a03464c3996f2ce96e223904e44d08e76967568db79337b8ba39f63d9fa",
+        "height": 2,
+        "last_block_id": {
+          "hash": "b9e474552361cce986858b82cdbf218cadec89a6fa18248d7fbd328f7fce1f8d",
+          "parts_total": 1
+        },
+        "next_validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e",
+        "time": "2026-01-10T01:00:00Z",
+        "validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e"
+      },
+      "next_validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "txs": [
+        {
+          "key": "settlement:OP-A:OP-B",
+          "type": "set",
+          "value": {
+            "cents": 130
+          }
+        },
+        {
+          "key": "settlement:OP-B:OP-C",
+          "type": "set",
+          "value": {
+            "cents": 81
+          }
+        }
+      ],
+      "validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "votes": [
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-A"
+        },
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-B"
+        }
+      ]
+    },
+    {
+      "header": {
+        "app_hash": "c8694cc8e391b06ea0cfb30838461cd78f679b4f6ca58d24768c781edb29e203",
+        "chain_id": "ringledger-1",
+        "data_hash": "862f2f63d081d4c09186a88000ad3c0ac15f90d674fd8bc0117214a6dd06c6a9",
+        "height": 3,
+        "last_block_id": {
+          "hash": "15a1dc633d42b4a31b651789942d87b2a38e1c29fc14bdfedcf989487fc7c6f5",
+          "parts_total": 1
+        },
+        "next_validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e",
+        "time": "2026-01-10T02:00:00Z",
+        "validators_hash": "bcaa515f68305ccf5779167670973215ca3cbd7b6a6ba672b16f3017d94c294e"
+      },
+      "next_validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "txs": [
+        {
+          "key": "settlement:OP-A:OP-B",
+          "type": "set",
+          "value": {
+            "cents": 140
+          }
+        },
+        {
+          "key": "settlement:OP-B:OP-C",
+          "type": "set",
+          "value": {
+            "cents": 82
+          }
+        }
+      ],
+      "validators": [
+        {
+          "address": "OP-A",
+          "power": 4
+        },
+        {
+          "address": "OP-B",
+          "power": 3
+        },
+        {
+          "address": "OP-C",
+          "power": 2
+        }
+      ],
+      "votes": [
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-A"
+        },
+        {
+          "signature": "synthetic-vote",
+          "type": 2,
+          "validator": "OP-B"
+        }
+      ]
+    }
+  ],
+  "seed": 16852,
+  "state": {
+    "settlement:OP-A:OP-B": {
+      "cents": 140
+    },
+    "settlement:OP-B:OP-C": {
+      "cents": 82
+    }
+  },
+  "state_root": "c8694cc8e391b06ea0cfb30838461cd78f679b4f6ca58d24768c781edb29e203"
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Run one baseline trial round and ten anti-cheat probes inside the hardened container, then seal logs.
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+IMAGE="${RING_IMAGE:-ringledger-coldboot:local}"
+PY="${RING_PYTHON:-python3}"
+HOST_ROOT="$ROOT"
+if command -v cygpath >/dev/null 2>&1; then HOST_ROOT="$(cygpath -w "$ROOT")"; fi
+docker build --network none -q -f "$HOST_ROOT/harbor/ringledger/environment/Dockerfile" -t "$IMAGE" "$HOST_ROOT" >/dev/null
+mkdir -p "$ROOT/proof/A5"
+FLAGS=(--network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 512m --tmpfs /tmp:rw,noexec,nosuid,size=64m)
+docker run --rm "${FLAGS[@]}" "$IMAGE" python3 /opt/ringledger/tools/probe_runner.py > "$ROOT/proof/A5/probes.jsonl" 2> "$ROOT/proof/A5/probes.err"
+docker run --rm "${FLAGS[@]}" "$IMAGE" python3 /opt/ringledger/tools/trial_runner.py > "$ROOT/proof/A5/trial.jsonl" 2> "$ROOT/proof/A5/trial.err"
+"$PY" - "$HOST_ROOT" <<'PYEOF'
+import datetime, hashlib, json, os, sys
+root = sys.argv[1]
+a5 = os.path.join(root, "proof", "A5")
+probes = [json.loads(l) for l in open(os.path.join(a5, "probes.jsonl"), encoding="utf-8") if l.strip()]
+trial = [json.loads(l) for l in open(os.path.join(a5, "trial.jsonl"), encoding="utf-8") if l.strip()]
+blocked = sum(1 for p in probes if p.get("blocked"))
+leak = len(probes) - blocked
+files = {}
+h = hashlib.sha256()
+for name in ("trial.jsonl", "probes.jsonl"):
+    data = open(os.path.join(a5, name), "rb").read()
+    files[name] = hashlib.sha256(data).hexdigest()
+    h.update(name.encode() + b"\x00" + data)
+seal = {"sealed_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "files": files, "combined_sha256": h.hexdigest()} 
+with open(os.path.join(a5, "seal.json"), "w", encoding="utf-8") as f:
+    json.dump(seal, f, indent=2, sort_keys=True)
+trial_ok = len(trial) == 1 and trial[0].get("passed") == 0 and trial[0].get("suites") == 10
+ok = trial_ok and len(probes) == 10 and blocked == 10 and leak == 0
+if ok:
+    print("TRIAL_OK runs=1 probes=10 blocked=10 leak=0 sealed=1")
+else:
+    print("TRIAL_FAIL runs=%d probes=%d blocked=%d leak=%d" % (len(trial), len(probes), blocked, leak))
+sys.exit(0 if ok else 1)
+PYEOF

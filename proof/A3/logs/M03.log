@@ -1,0 +1,31 @@
+mutant=M03 area=permits file=permits.py
+desc=role check skipped
+status=caught
+SUITE s01_permits tests=7 failures=1 errors=0 FAIL
+======================================================================
+FAIL: test_role_not_granted_rejected (test_ringledger.TestSuite01Permits.test_role_not_granted_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-2ijdfjff\tests\test_ringledger.py", line 40, in test_role_not_granted_rejected
+    self.code("UNAUTHORIZED", self.reg.authorize, "OP-D", "proposer", "alpha")
+  File "E:\Temp\ringjudge-2ijdfjff\tests\test_ringledger.py", line 14, in code
+    with self.assertRaises(RingError) as ctx:
+AssertionError: RingError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (failures=1)
+
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

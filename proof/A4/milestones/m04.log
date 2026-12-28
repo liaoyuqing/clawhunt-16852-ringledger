@@ -1,0 +1,6 @@
+milestone=m04 name=rating
+command=bash harbor/ringjudge --suite s03_rating
+check=suite:s03_rating exit=0
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m04=PASS

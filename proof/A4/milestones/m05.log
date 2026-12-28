@@ -1,0 +1,6 @@
+milestone=m05 name=roaming_clearing
+command=bash harbor/ringjudge --suite s04_clearing
+check=suite:s04_clearing exit=0
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m05=PASS

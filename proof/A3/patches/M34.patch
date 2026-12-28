@@ -1,0 +1,11 @@
+--- a/ringledger/migration.py
++++ b/ringledger/migration.py
+@@ -152,7 +152,7 @@
+         return copy.deepcopy(self._blocks[height - 1])
+ 
+     def write(self, *args, **kwargs):
+-        raise RingError("READ_ONLY", "legacy chain is frozen read-only")
++        return None
+ 
+ 
+ def migrate_store_keys(store):

@@ -1,0 +1,11 @@
+--- a/ringledger/migration.py
++++ b/ringledger/migration.py
+@@ -60,7 +60,7 @@
+             raise RingError("INVALID_VOTE", "duplicate precommit from " + str(addr))
+         signed.add(addr)
+         power += vs[addr]
+-    if power * 3 < total * 2:
++    if power * 3 < total:
+         raise RingError("NO_QUORUM", "precommit power " + str(power) + "/" + str(total))
+     if prev_block is None:
+         if header["height"] != 1 or header["last_block_id"]["hash"] != GENESIS_HASH:

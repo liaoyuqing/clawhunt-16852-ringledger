@@ -1,0 +1,11 @@
+--- a/ringledger/recon.py
++++ b/ringledger/recon.py
+@@ -50,7 +50,7 @@
+             continue
+         if status == "amount_diff":
+             diff = detail["diff_cents"]
+-            if abs(diff) <= threshold_cents:
++            if abs(diff) < threshold_cents:
+                 adj = book.post(period, {
+                     "kind": "adjustment", "ref": ref, "amount_cents": -diff,
+                     "debtor": "CLEARING", "creditor": "CLEARING",

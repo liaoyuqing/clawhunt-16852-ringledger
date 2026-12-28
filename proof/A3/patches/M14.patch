@@ -1,0 +1,11 @@
+--- a/ringledger/clearing.py
++++ b/ringledger/clearing.py
+@@ -15,7 +15,7 @@
+     ag = agreements.get((visited, home))
+     if ag is None:
+         raise RingError("NO_AGREEMENT", visited + "->" + home)
+-    period = settlement_month(cdr["start_utc"])
++    period = settlement_month(cdr["end_utc"])
+     visited_cents = int(rated["cents"])
+     fx_milli = int(ag["fx_milli"])
+     return_bps = int(ag["return_bps"])

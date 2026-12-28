@@ -1,0 +1,6 @@
+milestone=m06 name=netting
+command=bash harbor/ringjudge --suite s05_netting
+check=suite:s05_netting exit=0
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m06=PASS

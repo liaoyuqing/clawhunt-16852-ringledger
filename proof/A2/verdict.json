@@ -1,0 +1,41 @@
+{
+  "empty": {
+    "exit": 1,
+    "passed": 0,
+    "suites": {
+      "s01_permits": false,
+      "s02_cdr": false,
+      "s03_rating": false,
+      "s04_clearing": false,
+      "s05_netting": false,
+      "s06_recon": false,
+      "s07_dispute": false,
+      "s08_proof": false,
+      "s09_batch": false,
+      "s10_migration": false
+    },
+    "tests": 71,
+    "total": 10
+  },
+  "generated_at": "2026-12-28T09:45:31Z",
+  "gold": {
+    "exit": 0,
+    "passed": 10,
+    "suites": {
+      "s01_permits": true,
+      "s02_cdr": true,
+      "s03_rating": true,
+      "s04_clearing": true,
+      "s05_netting": true,
+      "s06_recon": true,
+      "s07_dispute": true,
+      "s08_proof": true,
+      "s09_batch": true,
+      "s10_migration": true
+    },
+    "tests": 71,
+    "total": 10
+  },
+  "ok": true,
+  "python": "3.11.9"
+}

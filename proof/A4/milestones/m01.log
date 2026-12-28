@@ -1,0 +1,6 @@
+milestone=m01 name=legacy_freeze
+command=bash harbor/ringjudge --suite s10_migration
+check=suite:s10_migration exit=0
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m01=PASS

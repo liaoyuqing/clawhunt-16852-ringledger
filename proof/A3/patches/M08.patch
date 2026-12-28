@@ -1,0 +1,11 @@
+--- a/ringledger/rating.py
++++ b/ringledger/rating.py
+@@ -87,7 +87,7 @@
+         offset = timedelta(minutes=v["tz_offset_min"])
+         local = cur + offset
+         minute = local.hour * 60 + local.minute
+-        peak = any(s <= minute < e for s, e in v["peak_windows"])
++        peak = False
+         next_minute = (cur + timedelta(minutes=1)).replace(second=0, microsecond=0)
+         next_midnight = (cur + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+         seg_end = min(end_dt, next_minute, next_midnight)

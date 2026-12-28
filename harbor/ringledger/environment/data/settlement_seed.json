@@ -1,0 +1,32 @@
+{
+  "_synthetic": true,
+  "legacy_entries": [
+    {
+      "amount_cents": 120,
+      "key": "2026-01:OP-A:OP-B:SYN-0001"
+    },
+    {
+      "amount_cents": 80,
+      "key": "2026-01:OP-B:OP-C:SYN-0002"
+    },
+    {
+      "amount_cents": 45,
+      "key": "2026-01:OP-C:OP-A:SYN-0003"
+    }
+  ],
+  "new_entries": [
+    {
+      "amount_cents": 120,
+      "key": "2026-01:OP-A:OP-B:SYN-0001"
+    },
+    {
+      "amount_cents": 80,
+      "key": "2026-01:OP-B:OP-C:SYN-0002"
+    },
+    {
+      "amount_cents": 45,
+      "key": "2026-01:OP-C:OP-A:SYN-0003"
+    }
+  ],
+  "seed": 16852
+}

@@ -1,0 +1,11 @@
+--- a/ringledger/dispute.py
++++ b/ringledger/dispute.py
+@@ -39,7 +39,7 @@
+             raise RingError("NOT_FROZEN", d["entry_id"])
+         period = entry["period"]
+         outcome = d["outcome"]
+-        if outcome == "overturn":
++        if outcome == "uphold":
+             new_amount = int(d["new_amount_cents"])
+             res = book.reverse(period, entry["id"], "dispute " + case_id + " overturn", at)
+             res["dispute_case"] = case_id

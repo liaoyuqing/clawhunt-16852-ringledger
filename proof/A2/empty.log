@@ -1,0 +1,513 @@
+SUITE s01_permits tests=7 failures=0 errors=7 FAIL
+Error: OperatorRegistry.enroll
+
+======================================================================
+ERROR: test_expired_certificate_rejected (test_ringledger.TestSuite01Permits.test_expired_certificate_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 23, in setUp
+    self.reg.enroll(op)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\permits.py", line 18, in enroll
+    raise NotImplementedError("OperatorRegistry.enroll")
+NotImplementedError: OperatorRegistry.enroll
+
+======================================================================
+ERROR: test_inactive_operator_rejected (test_ringledger.TestSuite01Permits.test_inactive_operator_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 23, in setUp
+    self.reg.enroll(op)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\permits.py", line 18, in enroll
+    raise NotImplementedError("OperatorRegistry.enroll")
+NotImplementedError: OperatorRegistry.enroll
+
+======================================================================
+ERROR: test_role_not_granted_rejected (test_ringledger.TestSuite01Permits.test_role_not_granted_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 23, in setUp
+    self.reg.enroll(op)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\permits.py", line 18, in enroll
+    raise NotImplementedError("OperatorRegistry.enroll")
+NotImplementedError: OperatorRegistry.enroll
+
+======================================================================
+ERROR: test_tampered_certificate_rejected (test_ringledger.TestSuite01Permits.test_tampered_certificate_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 23, in setUp
+    self.reg.enroll(op)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\permits.py", line 18, in enroll
+    raise NotImplementedError("OperatorRegistry.enroll")
+NotImplementedError: OperatorRegistry.enroll
+
+======================================================================
+ERROR: test_unknown_operator_rejected (test_ringledger.TestSuite01Permits.test_unknown_operator_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 23, in setUp
+    self.reg.enroll(op)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\permits.py", line 18, in enroll
+    raise NotImplementedError("OperatorRegistry.enroll")
+NotImplementedError: OperatorRegistry.enroll
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (errors=7)
+
+SUITE s02_cdr tests=7 failures=0 errors=7 FAIL
+entedError: normalize_cdr
+
+======================================================================
+ERROR: test_longest_prefix_wins (test_ringledger.TestSuite02Cdr.test_longest_prefix_wins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 101, in test_longest_prefix_wins
+    self.assertEqual(cdr.operator_of("10010000001", prefixes), "OP-A")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\cdr.py", line 10, in operator_of
+    raise NotImplementedError("operator_of")
+NotImplementedError: operator_of
+
+======================================================================
+ERROR: test_negative_offset_timezone (test_ringledger.TestSuite02Cdr.test_negative_offset_timezone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 80, in test_negative_offset_timezone
+    out = cdr.normalize_cdr(self.raw(tz="-05:00", start_local="2026-01-10T20:00:00", duration_sec=60), self.prefixes, self.tz)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\cdr.py", line 18, in normalize_cdr
+    raise NotImplementedError("normalize_cdr")
+NotImplementedError: normalize_cdr
+
+======================================================================
+ERROR: test_operator_default_timezone (test_ringledger.TestSuite02Cdr.test_operator_default_timezone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 84, in test_operator_default_timezone
+    out = cdr.normalize_cdr({"record_id": "R2", "service": "voice", "caller": "10020000001",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\cdr.py", line 18, in normalize_cdr
+    raise NotImplementedError("normalize_cdr")
+NotImplementedError: normalize_cdr
+
+======================================================================
+ERROR: test_voice_normalized_to_utc (test_ringledger.TestSuite02Cdr.test_voice_normalized_to_utc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 71, in test_voice_normalized_to_utc
+    out = cdr.normalize_cdr(self.raw(), self.prefixes, self.tz)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\cdr.py", line 18, in normalize_cdr
+    raise NotImplementedError("normalize_cdr")
+NotImplementedError: normalize_cdr
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (errors=7)
+
+SUITE s03_rating tests=8 failures=0 errors=8 FAIL
+------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 164, in test_no_tariff_for_unknown_class_window
+    self.code("NO_TARIFF", rating.rate_cdr, fx.make_cdr(callee_op="EXTERNAL", start_utc="2025-12-31T23:00:00Z", quantity=10), self.table)
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 15, in code
+    fn(*args, **kwargs)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\rating.py", line 18, in rate_cdr
+    raise NotImplementedError("rate_cdr")
+NotImplementedError: rate_cdr
+
+======================================================================
+ERROR: test_offpeak_window (test_ringledger.TestSuite03Rating.test_offpeak_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 122, in test_offpeak_window
+    res = rating.rate_cdr(fx.make_cdr(callee_op="OP-A", start_utc="2026-01-10T11:00:00Z", quantity=10), self.table)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\rating.py", line 18, in rate_cdr
+    raise NotImplementedError("rate_cdr")
+NotImplementedError: rate_cdr
+
+======================================================================
+ERROR: test_peak_window (test_ringledger.TestSuite03Rating.test_peak_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 117, in test_peak_window
+    res = rating.rate_cdr(fx.make_cdr(callee_op="OP-A", start_utc="2026-01-10T00:00:00Z", quantity=10), self.table)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\rating.py", line 18, in rate_cdr
+    raise NotImplementedError("rate_cdr")
+NotImplementedError: rate_cdr
+
+======================================================================
+ERROR: test_price_change_effective_too_soon (test_ringledger.TestSuite03Rating.test_price_change_effective_too_soon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 148, in test_price_change_effective_too_soon
+    self.code("EFFECTIVE_TOO_SOON", rating.set_tariff_price, self.table, "voice-onnet", 4000, 2000, "2026-01-10T12:00:00Z", "2026-01-10T10:00:00Z")
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 15, in code
+    fn(*args, **kwargs)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\rating.py", line 10, in set_tariff_price
+    raise NotImplementedError("set_tariff_price")
+NotImplementedError: set_tariff_price
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+FAILED (errors=8)
+
+SUITE s04_clearing tests=5 failures=0 errors=5 FAIL
+back (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 191, in test_cross_month_boundary_uses_start_month
+    out = clearing.clear_roaming(self.book, cdr, {"cents": 100}, self.agreements, "2026-02-01T00:00:00Z")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\clearing.py", line 10, in clear_roaming
+    raise NotImplementedError("clear_roaming")
+NotImplementedError: clear_roaming
+
+======================================================================
+ERROR: test_fx_round_half_up (test_ringledger.TestSuite04Clearing.test_fx_round_half_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 175, in test_fx_round_half_up
+    out = clearing.clear_roaming(self.book, self.cdr, self.rated, self.agreements, "2026-02-01T00:00:00Z")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\clearing.py", line 10, in clear_roaming
+    raise NotImplementedError("clear_roaming")
+NotImplementedError: clear_roaming
+
+======================================================================
+ERROR: test_non_roaming_and_missing_agreement (test_ringledger.TestSuite04Clearing.test_non_roaming_and_missing_agreement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 197, in test_non_roaming_and_missing_agreement
+    self.assertIsNone(clearing.clear_roaming(self.book, local, {"cents": 30}, self.agreements, "2026-02-01T00:00:00Z"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\clearing.py", line 10, in clear_roaming
+    raise NotImplementedError("clear_roaming")
+NotImplementedError: clear_roaming
+
+======================================================================
+ERROR: test_return_share_rounding_and_entry (test_ringledger.TestSuite04Clearing.test_return_share_rounding_and_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 179, in test_return_share_rounding_and_entry
+    out = clearing.clear_roaming(self.book, self.cdr, self.rated, self.agreements, "2026-02-01T00:00:00Z")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\clearing.py", line 10, in clear_roaming
+    raise NotImplementedError("clear_roaming")
+NotImplementedError: clear_roaming
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (errors=5)
+
+SUITE s05_netting tests=5 failures=0 errors=5 FAIL
+reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 254, in test_close_blocks_posting_and_reopen
+    e = self.post("OP-A", "OP-B", 50)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 217, in post
+    return self.book.post(self.period, {"kind": "settlement", "debtor": debtor, "creditor": creditor, "amount_cents": amount, "ref": debtor + "-" + creditor})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_frozen_entry_excluded (test_ringledger.TestSuite05Netting.test_frozen_entry_excluded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 246, in test_frozen_entry_excluded
+    e = self.post("OP-A", "OP-B", 50)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 217, in post
+    return self.book.post(self.period, {"kind": "settlement", "debtor": debtor, "creditor": creditor, "amount_cents": amount, "ref": debtor + "-" + creditor})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_multilateral_clearing_house_offset (test_ringledger.TestSuite05Netting.test_multilateral_clearing_house_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 234, in test_multilateral_clearing_house_offset
+    self.post("OP-A", "OP-B", 30)
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 217, in post
+    return self.book.post(self.period, {"kind": "settlement", "debtor": debtor, "creditor": creditor, "amount_cents": amount, "ref": debtor + "-" + creditor})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (errors=5)
+
+SUITE s06_recon tests=7 failures=0 errors=7 FAIL
+rgs, **kwargs)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\recon.py", line 10, in approve_adjustment
+    raise NotImplementedError("approve_adjustment")
+NotImplementedError: approve_adjustment
+
+======================================================================
+ERROR: test_missing_ledger_creates_adjustment_with_trail (test_ringledger.TestSuite06Recon.test_missing_ledger_creates_adjustment_with_trail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 282, in test_missing_ledger_creates_adjustment_with_trail
+    out = recon.reconcile([self.cdr], {"R1": 30}, self.book, self.period, self.table, threshold_cents=3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\recon.py", line 6, in reconcile
+    raise NotImplementedError("reconcile")
+NotImplementedError: reconcile
+
+======================================================================
+ERROR: test_rating_source_mismatch_flagged (test_ringledger.TestSuite06Recon.test_rating_source_mismatch_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 320, in test_rating_source_mismatch_flagged
+    self.post_settlement("R1", 30)
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 270, in post_settlement
+    return self.book.post(self.period, {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": amount, "ref": ref})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_reconcile_clean (test_ringledger.TestSuite06Recon.test_reconcile_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 273, in test_reconcile_clean
+    self.post_settlement("R1", 30)
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 270, in post_settlement
+    return self.book.post(self.period, {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": amount, "ref": ref})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (errors=7)
+
+SUITE s07_dispute tests=6 failures=0 errors=6 FAIL
+ line 344, in setUp
+    self.e1 = self.book.post("2026-01", {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": 100, "ref": "R1"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_open_freezes_entries (test_ringledger.TestSuite07Dispute.test_open_freezes_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 344, in setUp
+    self.e1 = self.book.post("2026-01", {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": 100, "ref": "R1"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_overturn_creates_reversal_and_correction (test_ringledger.TestSuite07Dispute.test_overturn_creates_reversal_and_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 344, in setUp
+    self.e1 = self.book.post("2026-01", {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": 100, "ref": "R1"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+======================================================================
+ERROR: test_uphold_unfreezes_without_reversal (test_ringledger.TestSuite07Dispute.test_uphold_unfreezes_without_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 344, in setUp
+    self.e1 = self.book.post("2026-01", {"kind": "settlement", "debtor": "OP-A", "creditor": "OP-B", "amount_cents": 100, "ref": "R1"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\periods.py", line 13, in post
+    raise NotImplementedError("PeriodBook.post")
+NotImplementedError: PeriodBook.post
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (errors=6)
+
+SUITE s08_proof tests=6 failures=0 errors=6 FAIL
+udge-yk7nnve_\tests\test_ringledger.py", line 458, in test_audit_sample_recompute_with_merkle_proofs
+    root = proof.merkle_root(entries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\proof.py", line 6, in merkle_root
+    raise NotImplementedError("merkle_root")
+NotImplementedError: merkle_root
+
+======================================================================
+ERROR: test_audit_sample_reproducible (test_ringledger.TestSuite08Proof.test_audit_sample_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 448, in test_audit_sample_reproducible
+    s1 = proof.audit_sample(entries, 16852, 5)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\proof.py", line 26, in audit_sample
+    raise NotImplementedError("audit_sample")
+NotImplementedError: audit_sample
+
+======================================================================
+ERROR: test_merkle_root_matches_fixture (test_ringledger.TestSuite08Proof.test_merkle_root_matches_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 409, in test_merkle_root_matches_fixture
+    self.assertEqual(proof.merkle_root(leaves), fx.merkle(leaves))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\proof.py", line 6, in merkle_root
+    raise NotImplementedError("merkle_root")
+NotImplementedError: merkle_root
+
+======================================================================
+ERROR: test_state_root_and_apply_txs (test_ringledger.TestSuite08Proof.test_state_root_and_apply_txs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 436, in test_state_root_and_apply_txs
+    r0 = proof.state_root(state)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\proof.py", line 18, in state_root
+    raise NotImplementedError("state_root")
+NotImplementedError: state_root
+
+======================================================================
+ERROR: test_tampered_leaf_or_root_rejected (test_ringledger.TestSuite08Proof.test_tampered_leaf_or_root_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 425, in test_tampered_leaf_or_root_rejected
+    root = proof.merkle_root(leaves)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\proof.py", line 6, in merkle_root
+    raise NotImplementedError("merkle_root")
+NotImplementedError: merkle_root
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (errors=6)
+
+SUITE s09_batch tests=6 failures=0 errors=6 FAIL
+
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 479, in test_idempotent_resubmit
+    store.submit(self.b("B1", 0))
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\batch.py", line 16, in submit
+    raise NotImplementedError("BatchStore.submit")
+NotImplementedError: BatchStore.submit
+
+======================================================================
+ERROR: test_replay_of_sequence_rejected (test_ringledger.TestSuite09Batch.test_replay_of_sequence_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 492, in test_replay_of_sequence_rejected
+    store.submit(self.b("B1", 0))
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\batch.py", line 16, in submit
+    raise NotImplementedError("BatchStore.submit")
+NotImplementedError: BatchStore.submit
+
+======================================================================
+ERROR: test_rollback_beyond_confirm_depth_rejected (test_ringledger.TestSuite09Batch.test_rollback_beyond_confirm_depth_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 512, in test_rollback_beyond_confirm_depth_rejected
+    store.submit(self.b("B%d" % (i + 1), i))
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\batch.py", line 16, in submit
+    raise NotImplementedError("BatchStore.submit")
+NotImplementedError: BatchStore.submit
+
+======================================================================
+ERROR: test_rollback_inside_unconfirmed_window (test_ringledger.TestSuite09Batch.test_rollback_inside_unconfirmed_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 502, in test_rollback_inside_unconfirmed_window
+    store.submit(self.b("B%d" % (i + 1), i))
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\batch.py", line 16, in submit
+    raise NotImplementedError("BatchStore.submit")
+NotImplementedError: BatchStore.submit
+
+======================================================================
+ERROR: test_same_id_different_content_conflicts (test_ringledger.TestSuite09Batch.test_same_id_different_content_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 487, in test_same_id_different_content_conflicts
+    store.submit(self.b("B1", 0, 10))
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\batch.py", line 16, in submit
+    raise NotImplementedError("BatchStore.submit")
+NotImplementedError: BatchStore.submit
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (errors=6)
+
+SUITE s10_migration tests=14 failures=0 errors=14 FAIL
+ upgrade_block
+
+======================================================================
+ERROR: test_store_key_collision_rejected (test_ringledger.TestSuite10Migration.test_store_key_collision_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 610, in test_store_key_collision_rejected
+    self.code("KEY_COLLISION", migration.migrate_store_keys, legacy)
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 15, in code
+    fn(*args, **kwargs)
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\migration.py", line 49, in migrate_store_keys
+    raise NotImplementedError("migrate_store_keys")
+NotImplementedError: migrate_store_keys
+
+======================================================================
+ERROR: test_store_key_schema_upgrade (test_ringledger.TestSuite10Migration.test_store_key_schema_upgrade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 593, in test_store_key_schema_upgrade
+    new_store, report = migration.migrate_store_keys(legacy)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\migration.py", line 49, in migrate_store_keys
+    raise NotImplementedError("migrate_store_keys")
+NotImplementedError: migrate_store_keys
+
+======================================================================
+ERROR: test_upgrade_single_block_headers (test_ringledger.TestSuite10Migration.test_upgrade_single_block_headers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 521, in test_upgrade_single_block_headers
+    out = migration.migrate_chain(chain["blocks"], chain_id="ringledger-1")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\migration.py", line 28, in migrate_chain
+    raise NotImplementedError("migrate_chain")
+NotImplementedError: migrate_chain
+
+======================================================================
+ERROR: test_validator_set_hash_order_independent (test_ringledger.TestSuite10Migration.test_validator_set_hash_order_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-yk7nnve_\tests\test_ringledger.py", line 537, in test_validator_set_hash_order_independent
+    out = migration.migrate_chain(chain["blocks"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-yk7nnve_\ringledger\migration.py", line 28, in migrate_chain
+    raise NotImplementedError("migrate_chain")
+NotImplementedError: migrate_chain
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.007s
+
+FAILED (errors=14)
+
+RESULT suites=10 passed=0

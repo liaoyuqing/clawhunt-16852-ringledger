@@ -1,0 +1,38 @@
+mutant=M29 area=migration file=migration.py
+desc=validator set hash depends on list order
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=1 FAIL
+======================================================================
+ERROR: test_validator_set_hash_order_independent (test_ringledger.TestSuite10Migration.test_validator_set_hash_order_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-1ee7g7qb\tests\test_ringledger.py", line 537, in test_validator_set_hash_order_independent
+    out = migration.migrate_chain(chain["blocks"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-1ee7g7qb\ringledger\migration.py", line 126, in migrate_chain
+    out = upgrade_block(legacy, prev_comet, state, expected_validators)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-1ee7g7qb\ringledger\migration.py", line 83, in upgrade_block
+    new_state = verify_legacy_block(legacy, prev_comet, prev_state, expected_validators)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-1ee7g7qb\ringledger\migration.py", line 42, in verify_legacy_block
+    raise RingError("BAD_VALIDATOR_SET", "validators_hash mismatch")
+ringledger.common.RingError: BAD_VALIDATOR_SET: validators_hash mismatch
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+FAILED (errors=1)
+
+RESULT suites=10 passed=9
+
+--- stderr ---

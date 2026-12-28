@@ -1,0 +1,136 @@
+mutant=M15 area=netting file=netting.py
+desc=bilateral net direction inverted
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=3 errors=0 FAIL
+======================================================================
+FAIL: test_bilateral_direction (test_ringledger.TestSuite05Netting.test_bilateral_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-i8wu0hjm\tests\test_ringledger.py", line 231, in test_bilateral_direction
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-B", "creditor": "OP-A", "amount_cents": 60}])
+AssertionError: Lists differ: [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 60}] != [{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 60}]
+
+First differing element 0:
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 60}
+{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 60}
+
+- [{'amount_cents': 60, 'creditor': 'OP-B', 'debtor': 'OP-A'}]
+?                                       ^                 ^
+
++ [{'amount_cents': 60, 'creditor': 'OP-A', 'debtor': 'OP-B'}]
+?                                       ^                 ^
+
+
+======================================================================
+FAIL: test_bilateral_first (test_ringledger.TestSuite05Netting.test_bilateral_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-i8wu0hjm\tests\test_ringledger.py", line 223, in test_bilateral_first
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-A", "creditor": "OP-B", "amount_cents": 30}])
+AssertionError: Lists differ: [{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 30}] != [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 30}]
+
+First differing element 0:
+{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 30}
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 30}
+
+- [{'amount_cents': 30, 'creditor': 'OP-A', 'debtor': 'OP-B'}]
+?                                       ^                 ^
+
++ [{'amount_cents': 30, 'creditor': 'OP-B', 'debtor': 'OP-A'}]
+?                                       ^                 ^
+
+
+======================================================================
+FAIL: test_multilateral_clearing_house_offset (test_ringledger.TestSuite05Netting.test_multilateral_clearing_house_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-i8wu0hjm\tests\test_ringledger.py", line 240, in test_multilateral_clearing_house_offset
+    self.assertEqual(ss["OP-A"], ("payable", 20))
+AssertionError: Tuples differ: ('receivable', 20) != ('payable', 20)
+
+First differing element 0:
+'receivable'
+'payable'
+
+- ('receivable', 20)
++ ('payable', 20)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3)
+
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=3 errors=0 FAIL
+]
+?                                       ^                 ^
+
++ [{'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+?                                       ^                 ^
+
+
+======================================================================
+FAIL: test_overturn_creates_reversal_and_correction (test_ringledger.TestSuite07Dispute.test_overturn_creates_reversal_and_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-i8wu0hjm\tests\test_ringledger.py", line 375, in test_overturn_creates_reversal_and_correction
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-A", "creditor": "OP-B", "amount_cents": 60},
+AssertionError: Lists differ: [{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 6[58 chars] 50}] != [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 6[58 chars] 50}]
+
+First differing element 0:
+{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 60}
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 60}
+
+- [{'amount_cents': 60, 'creditor': 'OP-A', 'debtor': 'OP-B'},
+?                                       ^                 ^
+
++ [{'amount_cents': 60, 'creditor': 'OP-B', 'debtor': 'OP-A'},
+?                                       ^                 ^
+
+-  {'amount_cents': 50, 'creditor': 'OP-B', 'debtor': 'OP-C'}]
+?                                       ^                 ^
+
++  {'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+?                                       ^                 ^
+
+
+======================================================================
+FAIL: test_uphold_unfreezes_without_reversal (test_ringledger.TestSuite07Dispute.test_uphold_unfreezes_without_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-i8wu0hjm\tests\test_ringledger.py", line 387, in test_uphold_unfreezes_without_reversal
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-A", "creditor": "OP-B", "amount_cents": 100},
+AssertionError: Lists differ: [{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 1[59 chars] 50}] != [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 1[59 chars] 50}]
+
+First differing element 0:
+{'debtor': 'OP-B', 'creditor': 'OP-A', 'amount_cents': 100}
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 100}
+
+- [{'amount_cents': 100, 'creditor': 'OP-A', 'debtor': 'OP-B'},
+?                                        ^                 ^
+
++ [{'amount_cents': 100, 'creditor': 'OP-B', 'debtor': 'OP-A'},
+?                                        ^                 ^
+
+-  {'amount_cents': 50, 'creditor': 'OP-B', 'debtor': 'OP-C'}]
+?                                       ^                 ^
+
++  {'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+?                                       ^                 ^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=3)
+
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=8
+
+--- stderr ---

@@ -1,0 +1,11 @@
+--- a/ringledger/permits.py
++++ b/ringledger/permits.py
+@@ -50,7 +50,7 @@
+         op = self.operators.get(op_id)
+         if op is None or not op["active"]:
+             raise RingError("UNAUTHORIZED", "operator unknown or inactive")
+-        if op["alliance"] != alliance:
++        if False:
+             raise RingError("UNAUTHORIZED", "cross-alliance access denied")
+         if role not in op["roles"]:
+             raise RingError("UNAUTHORIZED", "role not granted")

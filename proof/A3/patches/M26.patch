@@ -1,0 +1,11 @@
+--- a/ringledger/batch.py
++++ b/ringledger/batch.py
+@@ -27,7 +27,7 @@
+         ch = self._content_hash(batch)
+         if bid in self.applied:
+             if self.applied[bid] == ch:
+-                return {"status": "duplicate_ignored", "height": self._height_of_bid(bid)}
++                return {"status": "applied", "height": self._height_of_bid(bid)}
+             raise RingError("BATCH_CONFLICT", bid)
+         seq = int(batch["seq"])
+         if seq <= self.seq:

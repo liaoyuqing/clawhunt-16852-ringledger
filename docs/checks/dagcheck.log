@@ -1,0 +1,12 @@
+MILESTONE m01 PASS tests=14 command=s10_migration
+MILESTONE m02 PASS tests=7 command=s01_permits
+MILESTONE m03 PASS tests=7 command=s02_cdr
+MILESTONE m04 PASS tests=8 command=s03_rating
+MILESTONE m05 PASS tests=5 command=s04_clearing
+MILESTONE m06 PASS tests=5 command=s05_netting
+MILESTONE m07 PASS tests=7 command=s06_recon
+MILESTONE m08 PASS tests=6 command=s07_dispute
+MILESTONE m09 PASS tests=6 command=s08_proof
+MILESTONE m10 PASS tests=7 command=s09_batch
+MAP_OK nodes=10 checks=10/10 cycles=0 longest_chain=m01->m02->m03->m04->m05->m06->m07->m08->m09->m10
+EXIT=0

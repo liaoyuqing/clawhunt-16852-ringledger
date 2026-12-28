@@ -1,0 +1,6 @@
+milestone=m09 name=audit_proof
+command=bash harbor/ringjudge --suite s08_proof
+check=suite:s08_proof exit=0
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m09=PASS

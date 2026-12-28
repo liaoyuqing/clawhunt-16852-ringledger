@@ -1,0 +1,11 @@
+--- a/ringledger/netting.py
++++ b/ringledger/netting.py
+@@ -25,7 +25,7 @@
+     for (a, b) in sorted(pairs):
+         ab = gross.get((a, b), 0)
+         ba = gross.get((b, a), 0)
+-        net = ab - ba
++        net = ba - ab
+         if net > 0:
+             bilateral.append({"debtor": a, "creditor": b, "amount_cents": net})
+         elif net < 0:

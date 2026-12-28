@@ -1,0 +1,11 @@
+--- a/ringledger/recon.py
++++ b/ringledger/recon.py
+@@ -38,7 +38,7 @@
+         items.append(item)
+         if status == "ok":
+             continue
+-        if status == "missing_ledger":
++        if status == "missing_ledger" and False:
+             adj = book.post(period, {
+                 "kind": "adjustment", "ref": ref, "amount_cents": expected,
+                 "debtor": "CLEARING", "creditor": "CLEARING",

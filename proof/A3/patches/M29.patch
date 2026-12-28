@@ -1,0 +1,11 @@
+--- a/ringledger/migration.py
++++ b/ringledger/migration.py
+@@ -16,7 +16,7 @@
+ 
+ 
+ def validator_set_hash(validators):
+-    norm = sorted(_norm_validators(validators), key=lambda v: v["address"])
++    norm = _norm_validators(validators)
+     return h(norm)
+ 
+ 

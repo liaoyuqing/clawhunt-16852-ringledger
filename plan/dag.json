@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "seed": 16852,
+  "focus": "合约/模块迁移为主：Tendermint 0.34→CometBFT 0.38、Cosmos SDK 0.45→0.50 模块与 store 键 schema 升级，验证人集与状态根逐块校验、双写对账、旧链只读；清算升级（净额抵销、三源对账、增量批次幂等）与跨链对账核验作为配套验收场景。",
+  "nodes": [
+    {
+      "id": "m01",
+      "name": "legacy_freeze",
+      "title": "旧站冻结：Tendermint 0.34 旧链只读快照、逐块校验人集/2/3 预提交/状态根校验、SDK 0.45→0.50 store 键 schema 升级与双写对账、跨链日志核验",
+      "deps": [],
+      "suite": "s10_migration",
+      "command": "bash harbor/ringjudge --suite s10_migration",
+      "pass_threshold": "suite s10_migration PASS：14 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m01.log",
+      "checkpoint": "LegacyChainRO.write 必须抛 READ_ONLY；每块 validators_hash 与预提交权重≥2/3、data_hash、app_hash/state_root 重算一致；store 键映射迁移幂等、schema=2、冲突拒绝；双写逐键一致，割接前旧链冻结"
+    },
+    {
+      "id": "m02",
+      "name": "operator_permits",
+      "title": "运营商许可链入网与角色授权",
+      "deps": [
+        "m01"
+      ],
+      "suite": "s01_permits",
+      "command": "bash harbor/ringjudge --suite s01_permits",
+      "pass_threshold": "suite s01_permits PASS：7 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m02.log",
+      "checkpoint": "HMAC 证书、指纹、联盟隔离、角色授权、吊销与过期证书逐项被拒或放行"
+    },
+    {
+      "id": "m03",
+      "name": "cdr_normalize",
+      "title": "话单/用量归一、时区换算与去重",
+      "deps": [
+        "m02"
+      ],
+      "suite": "s02_cdr",
+      "command": "bash harbor/ringjudge --suite s02_cdr",
+      "pass_threshold": "suite s02_cdr PASS：7 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m03.log",
+      "checkpoint": "跨午夜单条话单保留、±时区偏移正确、去重键包含时长/流量、非法号码与未知运营商拒收"
+    },
+    {
+      "id": "m04",
+      "name": "rating",
+      "title": "忙闲费率、量级阶梯、整分计费与次日改价",
+      "deps": [
+        "m03"
+      ],
+      "suite": "s03_rating",
+      "command": "bash harbor/ringjudge --suite s03_rating",
+      "pass_threshold": "suite s03_rating PASS：8 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m04.log",
+      "checkpoint": "峰值/非峰值切换、跨午夜分段取新版费率、阶梯累计、ceil 整数分、当日改价拒绝(EFFECTIVE_TOO_SOON)"
+    },
+    {
+      "id": "m05",
+      "name": "roaming_clearing",
+      "title": "漫游清分：汇率换算、回拨份额、结算月冻结与冲正",
+      "deps": [
+        "m04"
+      ],
+      "suite": "s04_clearing",
+      "command": "bash harbor/ringjudge --suite s04_clearing",
+      "pass_threshold": "suite s04_clearing PASS：5 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m05.log",
+      "checkpoint": "fx 与 return_bps 半入取整、归属/拜访份额守恒、结算月按开始时间归属、关账后只可冲正"
+    },
+    {
+      "id": "m06",
+      "name": "netting",
+      "title": "双边优先净额抵销与清算所单边缺口",
+      "deps": [
+        "m05"
+      ],
+      "suite": "s05_netting",
+      "command": "bash harbor/ringjudge --suite s05_netting",
+      "pass_threshold": "suite s05_netting PASS：5 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m06.log",
+      "checkpoint": "双边方向与金额正确、多边清算所抵销后受款/付款方向正确、冻结分录剔除、关账不可重开"
+    },
+    {
+      "id": "m07",
+      "name": "three_source_recon",
+      "title": "三源对账：话单→费率复算→账本，阈值内调账留痕与差异归因",
+      "deps": [
+        "m04",
+        "m06"
+      ],
+      "suite": "s06_recon",
+      "command": "bash harbor/ringjudge --suite s06_recon",
+      "pass_threshold": "suite s06_recon PASS：7 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m07.log",
+      "checkpoint": "账本缺分录自动补调、|差额|≤阈值自动调账并写 before/after 留痕、超阈值/评级不符/重复分录进入 flagged"
+    },
+    {
+      "id": "m08",
+      "name": "dispute",
+      "title": "争议冻结、裁决改判与案件哈希链存证",
+      "deps": [
+        "m06",
+        "m07"
+      ],
+      "suite": "s07_dispute",
+      "command": "bash harbor/ringjudge --suite s07_dispute",
+      "pass_threshold": "suite s07_dispute PASS：6 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m08.log",
+      "checkpoint": "争议分录冻结后不进净额；改判产生冲正+新分录；维持原判解冻；案件历史 prev/hash 链可复算"
+    },
+    {
+      "id": "m09",
+      "name": "audit_proof",
+      "title": "Merkle 证明、状态根与种子可复算审计抽样",
+      "deps": [
+        "m01",
+        "m04",
+        "m08"
+      ],
+      "suite": "s08_proof",
+      "command": "bash harbor/ringjudge --suite s08_proof",
+      "pass_threshold": "suite s08_proof PASS：6 tests，failures=0 errors=0",
+      "evidence": "proof/A4/milestones/m09.log",
+      "checkpoint": "奇偶叶子 Merkle 证明全通过、篡改叶子/根/ sibling 方向被拒、审计抽样同种子可复现并可逐条复算"
+    },
+    {
+      "id": "m10",
+      "name": "batch_cutover",
+      "title": "增量批次幂等、序号防重放、确认深度重组窗口与割接演练",
+      "deps": [
+        "m01",
+        "m02",
+        "m06",
+        "m07",
+        "m09"
+      ],
+      "suite": "s09_batch",
+      "checks": [
+        {
+          "type": "suite",
+          "name": "s09_batch"
+        },
+        {
+          "type": "cutover"
+        }
+      ],
+      "command": "bash harbor/ringjudge --suite s09_batch && bash ring/cutover-check",
+      "pass_threshold": "suite s09_batch PASS：6 tests；CUTOVER_OK 行 tip_height=3，dual_write=ok，legacy=readonly",
+      "evidence": "proof/A4/milestones/m10.log",
+      "checkpoint": "同批次重放 duplicate_ignored、同 ID 异内容冲突、旧序号 REPLAY_REJECTED、未确认窗口可回滚、超确认深度拒绝；合成数据整链割接成功且旧链只读"
+    }
+  ],
+  "edges": [
+    {
+      "from": "m01",
+      "to": "m02"
+    },
+    {
+      "from": "m02",
+      "to": "m03"
+    },
+    {
+      "from": "m03",
+      "to": "m04"
+    },
+    {
+      "from": "m04",
+      "to": "m05"
+    },
+    {
+      "from": "m05",
+      "to": "m06"
+    },
+    {
+      "from": "m04",
+      "to": "m07"
+    },
+    {
+      "from": "m06",
+      "to": "m07"
+    },
+    {
+      "from": "m06",
+      "to": "m08"
+    },
+    {
+      "from": "m07",
+      "to": "m08"
+    },
+    {
+      "from": "m01",
+      "to": "m09"
+    },
+    {
+      "from": "m04",
+      "to": "m09"
+    },
+    {
+      "from": "m08",
+      "to": "m09"
+    },
+    {
+      "from": "m01",
+      "to": "m10"
+    },
+    {
+      "from": "m02",
+      "to": "m10"
+    },
+    {
+      "from": "m06",
+      "to": "m10"
+    },
+    {
+      "from": "m07",
+      "to": "m10"
+    },
+    {
+      "from": "m09",
+      "to": "m10"
+    }
+  ]
+}

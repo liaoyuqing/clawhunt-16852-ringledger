@@ -1,0 +1,6 @@
+milestone=m08 name=dispute
+command=bash harbor/ringjudge --suite s07_dispute
+check=suite:s07_dispute exit=0
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m08=PASS

@@ -1,0 +1,42 @@
+mutant=M34 area=migration file=migration.py
+desc=legacy chain accepts writes
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=1 errors=1 FAIL
+======================================================================
+ERROR: test_cutover_end_to_end (test_ringledger.TestSuite10Migration.test_cutover_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-wk_el3xz\tests\test_ringledger.py", line 640, in test_cutover_end_to_end
+    out = migration.cutover(chain["blocks"], {"acc/account/OP-A": {"balance": 1}}, legacy, new, chain_id="ringledger-1")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-wk_el3xz\ringledger\migration.py", line 218, in cutover
+    raise RingError("LEGACY_NOT_FROZEN", "legacy chain accepted a write during cutover")
+ringledger.common.RingError: LEGACY_NOT_FROZEN: legacy chain accepted a write during cutover
+
+======================================================================
+FAIL: test_legacy_chain_read_only (test_ringledger.TestSuite10Migration.test_legacy_chain_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-wk_el3xz\tests\test_ringledger.py", line 633, in test_legacy_chain_read_only
+    self.code("READ_ONLY", ro.write, {"op": "set", "key": "x"})
+  File "E:\Temp\ringjudge-wk_el3xz\tests\test_ringledger.py", line 14, in code
+    with self.assertRaises(RingError) as ctx:
+AssertionError: RingError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+FAILED (failures=1, errors=1)
+
+RESULT suites=10 passed=9
+
+--- stderr ---

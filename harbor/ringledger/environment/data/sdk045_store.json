@@ -1,0 +1,21 @@
+{
+  "_synthetic": true,
+  "seed": 16852,
+  "store": {
+    "acc/account/OP-A": {
+      "balance": 100
+    },
+    "custody/record/1": {
+      "ref": "SYN-0001"
+    },
+    "distr/reward/OP-A": {
+      "amount": 12
+    },
+    "supply/balance/OP-A": {
+      "amount": 55
+    },
+    "supply/balance/OP-B": {
+      "amount": 70
+    }
+  }
+}

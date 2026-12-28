@@ -1,0 +1,6 @@
+milestone=m02 name=operator_permits
+command=bash harbor/ringjudge --suite s01_permits
+check=suite:s01_permits exit=0
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m02=PASS

@@ -1,0 +1,6 @@
+milestone=m07 name=three_source_recon
+command=bash harbor/ringjudge --suite s06_recon
+check=suite:s06_recon exit=0
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+MILESTONE_m07=PASS

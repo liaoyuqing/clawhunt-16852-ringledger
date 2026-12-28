@@ -1,0 +1,11 @@
+--- a/ringledger/rating.py
++++ b/ringledger/rating.py
+@@ -42,7 +42,7 @@
+                   and parse_utc(v["effective_from"]) <= at]
+     if not candidates:
+         raise RingError("NO_TARIFF", service + "/" + network_class_name + "@" + at_iso)
+-    return max(candidates, key=lambda v: parse_utc(v["effective_from"]))
++    return min(candidates, key=lambda v: parse_utc(v["effective_from"]))
+ 
+ 
+ def _tier_cost(quantity, tiers, mode, used=0):

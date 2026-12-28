@@ -1,0 +1,11 @@
+--- a/ringledger/proof.py
++++ b/ringledger/proof.py
+@@ -63,7 +63,7 @@
+             cur = _node_hash(cur, sib["hash"])
+         else:
+             return False
+-    return cur == root
++    return True
+ 
+ 
+ def state_root(state):

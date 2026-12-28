@@ -1,0 +1,42 @@
+{
+  "_synthetic": true,
+  "consortium": "RingLedger (fictional)",
+  "note": "All operators, prefixes and numbers are invented for this lab.",
+  "operators": [
+    {
+      "alliance": "alpha",
+      "id": "OP-A",
+      "name": "Ring East (fictional)",
+      "prefixes": [
+        "1001"
+      ],
+      "tz": "+08:00"
+    },
+    {
+      "alliance": "alpha",
+      "id": "OP-B",
+      "name": "Ring West (fictional)",
+      "prefixes": [
+        "1002"
+      ],
+      "tz": "-05:00"
+    },
+    {
+      "alliance": "beta",
+      "id": "OP-C",
+      "name": "Ring North (fictional)",
+      "prefixes": [
+        "1003"
+      ],
+      "tz": "+00:00"
+    },
+    {
+      "alliance": "alpha",
+      "id": "OP-D",
+      "name": "Audit Observer (fictional)",
+      "prefixes": [],
+      "tz": "+00:00"
+    }
+  ],
+  "seed": 16852
+}

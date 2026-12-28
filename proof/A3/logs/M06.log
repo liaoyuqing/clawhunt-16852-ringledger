@@ -1,0 +1,47 @@
+mutant=M06 area=cdr file=cdr.py
+desc=negative timezone offset sign dropped
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=2 errors=0 FAIL
+======================================================================
+FAIL: test_negative_offset_timezone (test_ringledger.TestSuite02Cdr.test_negative_offset_timezone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-etox3165\tests\test_ringledger.py", line 81, in test_negative_offset_timezone
+    self.assertEqual(out["start_utc"], "2026-01-11T01:00:00Z")
+AssertionError: '2026-01-10T15:00:00Z' != '2026-01-11T01:00:00Z'
+- 2026-01-10T15:00:00Z
+?           - -
++ 2026-01-11T01:00:00Z
+?          ++
+
+
+======================================================================
+FAIL: test_operator_default_timezone (test_ringledger.TestSuite02Cdr.test_operator_default_timezone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-etox3165\tests\test_ringledger.py", line 87, in test_operator_default_timezone
+    self.assertEqual(out["start_utc"], "2026-01-11T01:00:00Z")
+AssertionError: '2026-01-10T15:00:00Z' != '2026-01-11T01:00:00Z'
+- 2026-01-10T15:00:00Z
+?           - -
++ 2026-01-11T01:00:00Z
+?          ++
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=2)
+
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=0 PASS
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

@@ -1,0 +1,8 @@
+milestone=m10 name=batch_cutover
+command=bash harbor/ringjudge --suite s09_batch && bash ring/cutover-check
+check=suite:s09_batch exit=0
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+RESULT suites=1 passed=1
+check=cutover
+CUTOVER_OK tip_height=3 state_root=c8694cc8e391b06e store_migrated=4 store_preserved=1 dual_write=ok legacy=readonly
+MILESTONE_m10=PASS

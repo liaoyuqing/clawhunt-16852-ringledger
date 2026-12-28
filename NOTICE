@@ -1,0 +1,7 @@
+RingLedger synthetic settlement migration environment
+Copyright 2026 AlpineForge
+
+This repository is an original authored work released under the Apache License, Version 2.0.
+No upstream Tendermint, CometBFT, Cosmos SDK or other third-party source code is vendored here.
+The runtime base image python:3.11-slim (pinned by digest) is used unmodified, separate from this
+authored work; see THIRD_PARTY.md and sbom/sbom.json.

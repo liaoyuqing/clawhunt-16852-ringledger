@@ -1,0 +1,11 @@
+--- a/ringledger/batch.py
++++ b/ringledger/batch.py
+@@ -42,7 +42,7 @@
+     def rollback(self, height):
+         if height < 0 or height >= len(self.blocks):
+             raise RingError("BAD_HEIGHT", str(height))
+-        if height <= len(self.blocks) - self.confirm_depth:
++        if height <= len(self.blocks) - self.confirm_depth - 1:
+             raise RingError("CONFIRMED", "height " + str(height) + " is beyond the rollback window")
+         removed = self.blocks[height:]
+         removed_ids = [b["batch_id"] for b in removed]

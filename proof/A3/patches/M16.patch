@@ -1,0 +1,11 @@
+--- a/ringledger/netting.py
++++ b/ringledger/netting.py
+@@ -7,7 +7,7 @@
+     entries = book.periods.get(period, {}).get("entries", [])
+     gross = {}
+     for e in entries:
+-        if e.get("frozen"):
++        if False:
+             continue
+         if e["kind"] not in NETTING_KINDS:
+             continue

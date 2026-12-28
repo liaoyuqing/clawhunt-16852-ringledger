@@ -1,0 +1,11 @@
+--- a/ringledger/dispute.py
++++ b/ringledger/dispute.py
+@@ -13,7 +13,7 @@
+         entry = book.find(eid)
+         if entry is None:
+             raise RingError("NOT_FOUND", eid)
+-        entry["frozen"] = True
++        entry["frozen"] = False
+         entry["dispute_case"] = case_id
+         frozen.append(eid)
+     step = {"step": 0, "event": "open", "case_id": case_id, "entries": frozen, "reason": reason, "prev": GENESIS, "at": at}

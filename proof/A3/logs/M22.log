@@ -1,0 +1,61 @@
+mutant=M22 area=dispute file=dispute.py
+desc=overturn decision misrouted
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=0 errors=4 FAIL
+judicate
+    new_amount = int(d["new_amount_cents"])
+                     ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'new_amount_cents'
+
+======================================================================
+ERROR: test_history_chain_detects_tamper (test_ringledger.TestSuite07Dispute.test_history_chain_detects_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-26m33ge1\tests\test_ringledger.py", line 392, in test_history_chain_detects_tamper
+    case = dispute.adjudicate(self.book, self.cases, "CASE-1", [{"entry_id": self.e1["id"], "outcome": "uphold"}], "OP-C", "2026-02-02T00:00:00Z")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-26m33ge1\ringledger\dispute.py", line 43, in adjudicate
+    new_amount = int(d["new_amount_cents"])
+                     ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'new_amount_cents'
+
+======================================================================
+ERROR: test_overturn_creates_reversal_and_correction (test_ringledger.TestSuite07Dispute.test_overturn_creates_reversal_and_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-26m33ge1\tests\test_ringledger.py", line 362, in test_overturn_creates_reversal_and_correction
+    case = dispute.adjudicate(self.book, self.cases, "CASE-1", [{"entry_id": self.e1["id"], "outcome": "overturn", "new_amount_cents": 60}], "OP-C", "2026-02-02T00:00:00Z")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-26m33ge1\ringledger\dispute.py", line 56, in adjudicate
+    raise RingError("BAD_DECISION", str(outcome))
+ringledger.common.RingError: BAD_DECISION: overturn
+
+======================================================================
+ERROR: test_uphold_unfreezes_without_reversal (test_ringledger.TestSuite07Dispute.test_uphold_unfreezes_without_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-26m33ge1\tests\test_ringledger.py", line 380, in test_uphold_unfreezes_without_reversal
+    case = dispute.adjudicate(self.book, self.cases, "CASE-1", [{"entry_id": self.e1["id"], "outcome": "uphold"}], "OP-C", "2026-02-02T00:00:00Z")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-26m33ge1\ringledger\dispute.py", line 43, in adjudicate
+    new_amount = int(d["new_amount_cents"])
+                     ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'new_amount_cents'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (errors=4)
+
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

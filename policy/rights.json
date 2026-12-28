@@ -1,0 +1,13 @@
+{
+  "_synthetic": true,
+  "seed": 16852,
+  "author": "AlpineForge",
+  "license": "Apache-2.0",
+  "policy": {
+    "ai_training": "allow",
+    "evaluation": "allow",
+    "modification": "allow",
+    "redistribution": "allow"
+  },
+  "data_statement": "All operators, numbers, CDRs, tariffs, blocks, ledger entries and store keys are synthetic (seed 16852). No real subscriber data, production data, funds, credentials or personal information are included."
+}

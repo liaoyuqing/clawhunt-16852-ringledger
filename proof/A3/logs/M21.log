@@ -1,0 +1,70 @@
+mutant=M21 area=dispute file=dispute.py
+desc=disputed entry not frozen
+status=caught
+SUITE s01_permits tests=7 failures=0 errors=0 PASS
+SUITE s02_cdr tests=7 failures=0 errors=0 PASS
+SUITE s03_rating tests=8 failures=0 errors=0 PASS
+SUITE s04_clearing tests=5 failures=0 errors=0 PASS
+SUITE s05_netting tests=5 failures=0 errors=0 PASS
+SUITE s06_recon tests=7 failures=0 errors=0 PASS
+SUITE s07_dispute tests=6 failures=2 errors=4 FAIL
+-02-02T00:00:00Z")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-cydppjp7\ringledger\dispute.py", line 39, in adjudicate
+    raise RingError("NOT_FROZEN", d["entry_id"])
+ringledger.common.RingError: NOT_FROZEN: 2026-01#0001
+
+======================================================================
+ERROR: test_uphold_unfreezes_without_reversal (test_ringledger.TestSuite07Dispute.test_uphold_unfreezes_without_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-cydppjp7\tests\test_ringledger.py", line 380, in test_uphold_unfreezes_without_reversal
+    case = dispute.adjudicate(self.book, self.cases, "CASE-1", [{"entry_id": self.e1["id"], "outcome": "uphold"}], "OP-C", "2026-02-02T00:00:00Z")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\ringjudge-cydppjp7\ringledger\dispute.py", line 39, in adjudicate
+    raise RingError("NOT_FROZEN", d["entry_id"])
+ringledger.common.RingError: NOT_FROZEN: 2026-01#0001
+
+======================================================================
+FAIL: test_frozen_entry_excluded_from_netting (test_ringledger.TestSuite07Dispute.test_frozen_entry_excluded_from_netting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-cydppjp7\tests\test_ringledger.py", line 358, in test_frozen_entry_excluded_from_netting
+    self.assertEqual(out["bilateral"], [{"debtor": "OP-B", "creditor": "OP-C", "amount_cents": 50}])
+AssertionError: Lists differ: [{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 1[59 chars] 50}] != [{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}]
+
+First differing element 0:
+{'debtor': 'OP-A', 'creditor': 'OP-B', 'amount_cents': 100}
+{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}
+
+First list contains 1 additional elements.
+First extra element 1:
+{'debtor': 'OP-B', 'creditor': 'OP-C', 'amount_cents': 50}
+
+- [{'amount_cents': 100, 'creditor': 'OP-B', 'debtor': 'OP-A'},
+-  {'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+? ^
+
++ [{'amount_cents': 50, 'creditor': 'OP-C', 'debtor': 'OP-B'}]
+? ^
+
+
+======================================================================
+FAIL: test_open_freezes_entries (test_ringledger.TestSuite07Dispute.test_open_freezes_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Temp\ringjudge-cydppjp7\tests\test_ringledger.py", line 349, in test_open_freezes_entries
+    self.assertTrue(self.e1["frozen"])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=2, errors=4)
+
+SUITE s08_proof tests=6 failures=0 errors=0 PASS
+SUITE s09_batch tests=6 failures=0 errors=0 PASS
+SUITE s10_migration tests=14 failures=0 errors=0 PASS
+RESULT suites=10 passed=9
+
+--- stderr ---

@@ -1,0 +1,11 @@
+--- a/ringledger/cdr.py
++++ b/ringledger/cdr.py
+@@ -60,7 +60,7 @@
+         end_utc = start_utc
+     else:
+         end_utc = start_utc + timedelta(seconds=int(raw.get("duration_sec", 0)))
+-    dedupe_key = h({"caller": caller, "callee": callee, "start": fmt_utc(start_utc), "service": service, "quantity": quantity})
++    dedupe_key = h({"caller": caller, "callee": callee, "start": fmt_utc(start_utc), "service": service})
+     visited = raw.get("visited") or caller_op
+     return {
+         "record_id": raw.get("record_id"),

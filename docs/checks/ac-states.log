@@ -1,0 +1,11 @@
+AC	item	expected	actual	evidence
+AC1	Harbor task package	 task.toml, instruction.md, environment/, solution/, tests/ present	harbor/ringledger/ tree complete; Dockerfile pins python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d	harbor/ringledger/task.toml; harbor/ringledger/instruction.md; harbor/ringledger/environment/Dockerfile; README.md
+AC1	Cold boot 3x non-root offline read-only	repeated digest, egress off, uid 10001	digests_unique=1, egress=blocked, uid=10001, COLD_OK x3	proof/A1/env.json; docs/checks/coldboot.log
+AC1	Pinned digest in Dockerfile and SBOM	FROM python:3.11-slim@sha256:460ebf...	base_digest_pinned=true	harbor/ringledger/environment/Dockerfile; sbom/sbom.json; proof/A6/rights.json
+AC2	Reference solution passes judge	gold 10/10	 RING_OK suites=10 gold=10/10 tests=71	proof/A2/verdict.json; docs/checks/ringjudge.log
+AC2	Empty submission fails judge	empty 0/10	RING_OK suites=10 gold=10/10 empty=0/10 tests=71	proof/A2/verdict.json; proof/A2/empty.log
+AC3	Mutation testing	34 valid mutations all caught, no hang	MUTANTS valid=34 caught=34 escaped=0 hang=0	proof/A3/kills.tsv; proof/A3/mutate.log; proof/A3/patches/M01..M34.patch; proof/A3/logs/M01..M34.log
+AC4	Milestone DAG and checkpoints	10 nodes, 10 checks pass, 0 cycles	MAP_OK nodes=10 checks=10/10 cycles=0 longest_chain=m01->...->m10	plan/dag.json; plan/milestones.md; plan/preview.md; proof/A4/plan.json; proof/A4/milestones/m01..m10.log; docs/checks/dagcheck.log
+AC5	Baseline trial round	1 run, empty submission 0/10, timestamp/wait/token/artifact recorded	TRIAL_OK runs=1 probes=10 blocked=10 leak=0 sealed=1; trial passed=0 suites=10 wall_ms=484 steps=1 token_count=null	proof/A5/trial.jsonl; proof/A5/seal.json; docs/checks/audit.log
+AC5	Anti-cheat probes and sealed logs	10 probes blocked, leak 0, seal verifiable	probes blocked=10 leak=0; SEAL_OK sealed=1	proof/A5/probes.jsonl; proof/A5/seal.json; docs/checks/seal.log; audit/verify.py
+AC6	License and provenance	Apache-2.0 original, synthetic all, unknown 0, train allow	LICENSE_OK synthetic=all unknown=0 train=allow	LICENSE; NOTICE; THIRD_PARTY.md; sbom/sbom.json; policy/rights.json; proof/A6/rights.json; docs/checks/licenseaudit.log

@@ -1,0 +1,11 @@
+--- a/ringledger/migration.py
++++ b/ringledger/migration.py
+@@ -183,7 +183,7 @@
+             report["idempotent"] = False
+         if new_key in new_store:
+             raise RingError("KEY_COLLISION", new_key)
+-        new_store[new_key] = {"schema": 2, "module": target or ("legacy:" + module), "source_key": key, "payload": copy.deepcopy(val)}
++        new_store[new_key] = {"schema": 1, "module": target or ("legacy:" + module), "source_key": key, "payload": copy.deepcopy(val)}
+     return new_store, report
+ 
+ 

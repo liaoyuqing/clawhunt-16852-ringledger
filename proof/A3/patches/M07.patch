@@ -1,0 +1,11 @@
+--- a/ringledger/cdr.py
++++ b/ringledger/cdr.py
+@@ -89,7 +89,7 @@
+             rejected.append({"record_id": raw.get("record_id"), "reason": exc.code})
+             continue
+         key = cdr["dedupe_key"]
+-        if key in seen:
++        if False:
+             rejected.append({"record_id": raw.get("record_id"), "reason": "DUPLICATE"})
+             continue
+         seen.add(key)
