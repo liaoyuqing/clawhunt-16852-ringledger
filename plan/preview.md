@@ -37,7 +37,7 @@ m01 旧站冻结（迁移主节点）→ m02 运营商 → m03 话单 → m04 �
 | 冷启环境 | 3 次 COLD_OK、uid=10001、egress=blocked、摘要一致 | proof/A1/env.json、proof/A1/coldboot.log |
 | 10 节点检查点 | 10 节点 10 通过、无环、最长链、plan.json | proof/A4/plan.json、plan/milestones.md |
 | 变异验证 | 34 有效变异全部被捕获 | proof/A3/kills.tsv、proof/A3/patches/、proof/A3/logs/ |
-| 试做与反作弊审计 | 基线试做 1 轮空稿 0/10；10 个探针全部 blocked；日志封存并可复算 | proof/A5/trial.jsonl、proof/A5/probes.jsonl、proof/A5/seal.json |
+| 试做与反作弊审计 | 容器基线试做 1 轮空稿 0/10；另 1 次盲试模型 9 分 02 秒、14 回合/39 次工具调用、可见判分 10/10（71 tests，EXIT 0）；10 个探针全部 blocked；日志封存并可复算 | proof/A5/trial.jsonl、proof/A5/model-trial.json、proof/A5/model-trial-judge.log、proof/A5/probes.jsonl、proof/A5/seal.json |
 | 来源与授权 | Apache-2.0 原创，合成数据、SBOM、第三方清单 | LICENSE、THIRD_PARTY.md、sbom/sbom.json、proof/A6/rights.json |
 
 ## 四、全题交付状态

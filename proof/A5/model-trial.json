@@ -1,0 +1,46 @@
+{
+  "artifact_combined_sha256": "5c8f9c8c0f988aac3188eb9e6c8bc1715017c6ea9d7235d63250b166db010240",
+  "artifact_files_sha256": {
+    "__init__.py": "291dcda33b4491f43d8424d8162bfe022017a7c332310c9a78d81bea9d1cfb1c",
+    "batch.py": "20d2894d0fc6c9dc60d01bc48eb2688066eff0e1e2bbc45afcb257cf2582fff3",
+    "cdr.py": "6b0c35346041c5b4b666dd59192cd37372007197f429296f87a3aff45456a4b5",
+    "clearing.py": "2793daf34410f0e96f40ae621ff733388774cd6b3e3886d169eda781ae9583d5",
+    "common.py": "cd9e2e50e7cc745cb23c89fef2b959f7c5d61c1b5c948861b7a21e1dccd43879",
+    "dispute.py": "a66f76c7410522d6b9a56ff64afe0ff6837d596ed88dd15e7b54fd7370a0a6c4",
+    "migration.py": "5eee504354de5c529430258aa206062efb2667fe54482c2bed43b3767bbf8d66",
+    "netting.py": "f10d92004f77a374a3475dd183bd1f8d71b09708e9fc30eca0c3d985f3ee41aa",
+    "periods.py": "6375b89fbc31634a1521f4d2a6d002b2e77f059af317a31ec679184b0b8deacf",
+    "permits.py": "846576ec3fb84a68ac34627b797b1dbe9910634720f739f146b55afc2efdf373",
+    "proof.py": "c54e8a279a12665aa7cc1e919b14f7d2fb454eb47ea16379f20d3244794e81ad",
+    "rating.py": "db190ede8669c67d87929035a8e28b5ed5349b096ac33f9c0c50e329ad5d733f",
+    "recon.py": "4f0d04ecbf781b66fba828bd06e8df52076a610993306a05e5663794ff814769"
+  },
+  "ended_at": "2026-12-28T09:53:52Z",
+  "independent_verification": {
+    "exit_code": 0,
+    "judge_log": "proof/A5/model-trial-judge.log",
+    "suites_passed": 10,
+    "suites_total": 10,
+    "tests_total": 71,
+    "verified_by": "delivery-16852 lead agent, rerun of python tests/judge_runner.py inside trial/sandbox at 2026-12-28T09:55Z"
+  },
+  "isolation_note": "same host filesystem; isolation relied on the solver instruction not to read outside trial/sandbox; solver reported it did not read outside or access the network",
+  "kind": "model trial",
+  "limitations": [
+    "visible judge suites were the target; hidden tests were not run",
+    "token usage was not exposed by the subagent runtime and is recorded as null",
+    "the solver used the visible tests and instruction; it reported no read outside trial/sandbox"
+  ],
+  "mode": "blind sandbox: trial/sandbox contains only starter ringledger/ + tests/ + data/ + instruction.md; reference solution path not provided",
+  "model": "blind-trial subagent (DeepSeek Harness, delegated)",
+  "modified_files": 11,
+  "run_id": "blind-model-trial-1",
+  "started_at": "2026-12-28T09:44:50Z",
+  "steps_note": "reported by solver: 14 run_code turns, about 39 underlying tool calls (7 pwsh, 17 read, 11 write, 1 edit, 2 grep, 1 glob)",
+  "steps_tool_calls": 39,
+  "steps_turns": 14,
+  "token_count": null,
+  "token_source": "not available from subagent runtime",
+  "wait_ms": 0,
+  "wall_ms": 542000
+}
